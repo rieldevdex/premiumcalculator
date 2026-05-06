@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EA Calculus — Premium Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== PAYWALL SCREEN ===================== -->
+  <div id="paywall" class="paywall">
+    <div class="paywall-card">
+      <div class="paywall-badge">PREMIUM</div>
+      <div class="paywall-icon">🧮</div>
+      <h1>Premium Calculus</h1>
+      <p class="paywall-tagline">The world's most <em>exclusive</em> calculator.</p>
+
+      <div class="price-tag">
+        <span class="currency">$</span><span class="amount">0</span><span class="cents">.99</span>
+      </div>
+      <p class="price-sub">One-time unlock fee</p>
+
+      <!-- Mock card form -->
+      <div class="card-form">
+        <input type="text" id="cardNumber" placeholder="Card number" maxlength="19" autocomplete="off" />
+        <div class="card-row">
+          <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" autocomplete="off" />
+          <input type="text" id="cardCvc" placeholder="CVC" maxlength="4" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Promo code -->
+      <div class="promo-section">
+        <button id="promoToggle" class="promo-toggle">Have a promo code?</button>
+        <div id="promoField" class="promo-field hidden">
+          <input type="text" id="promoCode" placeholder="Enter promo code" autocomplete="off" />
+          <button id="promoApply" class="promo-apply">Apply</button>
+        </div>
+        <p id="promoMsg" class="promo-msg hidden"></p>
+      </div>
+
+      <button id="payBtn" class="pay-btn">Pay $0.99 & Unlock</button>
+      <p class="fine-print">No refunds. Results are priceless.</p>
+    </div>
+  </div>
+
+  <!-- ===================== CALCULATOR SCREEN ===================== -->
+  <div id="calculator" class="calculator-wrapper hidden">
+    <header class="calc-header">
+      <span class="calc-logo">Premium Calculus</span>
+      <span class="calc-badge">UNLOCKED ✓</span>
+    </header>
+
+    <div class="calc-body">
+      <div class="display">
+        <div id="expression" class="expression"></div>
+        <div id="result" class="result">0</div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn fn" data-action="clear">AC</button>
+        <button class="btn fn" data-action="toggle-sign">+/−</button>
+        <button class="btn fn" data-action="percent">%</button>
+        <button class="btn op" data-action="operator" data-value="/">÷</button>
+
+        <button class="btn num" data-action="number" data-value="7">7</button>
+        <button class="btn num" data-action="number" data-value="8">8</button>
+        <button class="btn num" data-action="number" data-value="9">9</button>
+        <button class="btn op" data-action="operator" data-value="*">×</button>
+
+        <button class="btn num" data-action="number" data-value="4">4</button>
+        <button class="btn num" data-action="number" data-value="5">5</button>
+        <button class="btn num" data-action="number" data-value="6">6</button>
+        <button class="btn op" data-action="operator" data-value="-">−</button>
+
+        <button class="btn num" data-action="number" data-value="1">1</button>
+        <button class="btn num" data-action="number" data-value="2">2</button>
+        <button class="btn num" data-action="number" data-value="3">3</button>
+        <button class="btn op" data-action="operator" data-value="+">+</button>
+
+        <button class="btn num zero" data-action="number" data-value="0">0</button>
+        <button class="btn num" data-action="decimal">.</button>
+        <button class="btn eq" data-action="equals">=</button>
+      </div>
+    </div>
+
+    <footer class="calc-footer">Thank you for your $0.99. lol</footer>
+  </div>
+
+  <!-- ===================== RESULT PAYWALL MODAL ===================== -->
+  <div id="resultPaywall" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-badge">RESULTS DLC</div>
+      <h2>Want to see your answer?</h2>
+      <p class="modal-sub">You've done the math. Now pay to see it brokie.</p>
+
+      <div class="price-tag modal-price">
+        <span class="currency">$</span><span class="amount">12</span><span class="cents">.99</span>
+      </div>
+      <p class="price-sub">Per result reveal</p>
+
+      <!-- Mock card form -->
+      <div class="card-form">
+        <input type="text" id="resultCardNumber" placeholder="Card number" maxlength="19" autocomplete="off" />
+        <div class="card-row">
+          <input type="text" id="resultCardExpiry" placeholder="MM / YY" maxlength="7" autocomplete="off" />
+          <input type="text" id="resultCardCvc" placeholder="CVC" maxlength="4" autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Promo code -->
+      <div class="promo-section">
+        <button id="resultPromoToggle" class="promo-toggle">Have a promo code?</button>
+        <div id="resultPromoField" class="promo-field hidden">
+          <input type="text" id="resultPromoCode" placeholder="Enter promo code" autocomplete="off" />
+          <button id="resultPromoApply" class="promo-apply">Apply</button>
+        </div>
+        <p id="resultPromoMsg" class="promo-msg hidden"></p>
+      </div>
+
+      <button id="resultPayBtn" class="pay-btn">Pay $12.99 & Reveal</button>
+      <button id="resultCancelBtn" class="cancel-btn">No thanks, I'll guess</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
